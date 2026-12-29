@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" >
+    <title></title>
+    <link rel="preload" as="image" href="Fond_Site.jpg">
+    <style>
+        body{
+            /* background-image: url("https://www.lessavoirsnumeriques.com/wp-content/uploads/2023/07/gestion-de-taches-et-dorganisation.webp");
+             */
+             background-image : url("Fond_Site.jpg");
+            background-repeat: no-repeat;
+            background-size:cover;
+            background-position: center;
+            background-attachment: fixed;
+            /* bag */
+        }
+        .UI{
+            /* background-image: url("https://www.lessavoirsnumeriques.com/wp-content/uploads/2023/07/gestion-de-taches-et-dorganisation.webp"); */
+            background-repeat: no-repeat;
+            background-size:cover;
+            padding: 100px;
+            /* width:1700px; */
+            /* background-attachment: fixed; */
+           
+
+      
+        }
+        .app_name{
+            color:azure;
+            font-size:90px;
+            font-family:Verdana, Geneva, Tahoma, sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            background-attachment: fixed;
+        }
+        .Tasks{
+            box-shadow: aliceblue;
+             margin-top: 20px;
+              display: flex; 
+              gap: 50px; 
+              width: max-content;
+            /* border:5; */
+            /* border-color: blue; */
+            /* width: 200px; */
+            /* display: flexbox; */
+             /* gap: 10px; */
+            
+        }
+        .rest_Tasks{
+             box-shadow: aliceblue;
+             margin-top: 20px;
+              display: flex; 
+              gap: 50px; 
+              width: max-content;
+
+        }
+        .indication{
+            margin-top: 10px;
+            margin-right: 0;
+            color: white;
+        }
+    
+    .Today{
+        border: 3px;
+        border-style: solid;
+        border-color:#db6b6b;
+        border-radius: 7px;
+        /* box-shadow:7px */
+        /* border: 3px; */
+        border-left:0px ;
+        border-right: 0px;
+        /* border-bottom: 3px ; */
+        /* border-radius: 7px; */
+        /* border-top-style: solid; */
+        /* display: flex; */
+        /* gap: 20px; */
+        width: 275px;
+        height: 200px;
+        overflow-y :auto;
+        box-shadow: 0 0 23px 0 #a52a2a;;
+
+
+    }
+    .Tomorrow{
+        border: 3px;
+        border-style: solid;
+        border-color:#bebe0e;
+        border-radius: 7px;
+        border-left:0px ;
+        border-right: 0px;
+        width: 275px;;
+        height: 200px;
+        overflow-y :auto;
+        box-shadow:   0 0 13px 0 #bebe0e ;
+    }
+    .NextSD{
+        border: 3px;
+        border-style: solid;
+        border-color:rgb(11, 176, 132);
+        border-radius: 7px;
+        border-left:0px ;
+        border-right: 0px;
+        width: 315px;
+        height: 200px;
+        overflow-y :auto;
+        box-shadow:0 0 18px 0 #7aba66;
+    }
+    .Somtime{
+        border: 3px;
+        border-style: solid;
+        border-color:#1e99ea;
+        border-radius: 7px;
+        border-left:0px ;
+        border-right: 0px;
+        width: 275px;
+        height: 200px;
+        overflow-y :auto;
+        box-shadow: 0 0 13px 0 #1e99ea;
+    }
+    .Completed{
+        border: 3px;
+        border-style: solid;
+        border-color:#e727e7;
+        border-radius: 7px;
+        border-left:0px ;
+        border-right: 0px;
+        width: 268px;
+        height: 200px;
+        overflow-y: auto;
+        box-shadow: 0 0 13px 0 #e727e7;
+    }
+    .Canceled{
+        border: 3px;
+        border-style: solid;
+        border-color:chocolate;
+        border-radius: 7px;
+        border-left:0px ;
+        border-right: 0px;
+        width: 283px;
+        height: 200px;
+        overflow-y :auto;
+        box-shadow:0 0 24px 0 #d2691e;
+    }
+    /* .add{ */
+        /* background-color:blue; */
+        /* color : white; */
+        /* border-radius: 7px; */
+        /* border: 0px; */
+        /* border-color: blue; */
+        
+        
+    /* } */
+    .add{
+        background-color: rgb(201, 152, 248);
+        border-style: hidden;
+        border-radius: 5px;
+        width: 50px ;
+    }
+    .complete{
+        background-color:rgb(86, 237, 86);
+        border-radius: 5px;
+        width: 50px ;
+        border-style: hidden;
+
+    }
+    .cancel{
+        background-color: rgb(236, 144, 144);
+        border-radius: 5px;
+        width: 50px ;
+        border-style: hidden;
+    }
+    .restore{
+        background-color:rgb(63, 196, 236);
+        border-radius: 5px;
+        width: 50px ;
+        border-style: hidden;
+    }
+
+    .TD{
+        color:tomato;
+        font-size: larger;
+        font-weight: bold;
+        margin-right: 20px;
+    }
+    .TM{
+        color:rgb(167, 167, 19);
+        font-size: larger;
+        font-weight: bold;
+        margin-right: 20px;
+    }
+    .NSD{
+        color:rgb(29, 240, 29);
+        font-size: larger;
+        font-weight: bold;
+        margin-right: 20px;
+
+    }
+    .ST{
+        color:rgb(40, 149, 200);
+        font-size: larger;
+        font-weight: bold;
+        margin-right: 20px;
+    }
+    .CD{
+        color:rgb(228, 31, 228);
+        font-size: larger;
+        font-weight: bold;
+        margin-right: 20px;
+    }
+    .CL{
+        color:chocolate;
+        font-size: larger;
+        font-weight: bold;
+        margin-right: 20px;
+    }
+    input{
+         border: 0;
+         margin-top: 15px;
+         text-align: center;
+    }
+    .Filtrage{
+        /* border: 3px; */
+        /* border-style: solid; */
+        /* border-color: cadetblue; */
+        box-shadow: 0 0 13px 0  rgb(24 133 133) ;
+        display: flex; 
+              gap: 69px;
+
+        /* box-shadow: ; */
+        width : max-content;
+        height: 300px;
+        margin-top: 37px;
+    }
+    .ALL{
+        border-style: solid;
+        border-color: rgb(42, 157, 165);
+        width: 250px;
+        height: 290px;
+        margin-left: 0px;
+        text-align: center;
+        color: black;
+        border-radius: 10px;
+        box-shadow: 0 0 15px 0 #078f92   ;
+        overflow-y: auto;
+    }
+    .Completé{
+        border-style: solid;
+        border-color: #7aba66;
+        width: 250px;
+        height: 290px;
+        box-shadow: 0 0 15px 0 #078f92;
+        text-align: center;
+        color: black;
+        border-radius: 10px;
+        overflow-y: auto;
+
+    }
+    .Anuulé{
+        
+        border-style: solid;
+        border-color: #e4766a;
+        width: 250px;
+        height: 290px;
+        box-shadow: 0 0 15px 0 #cf5959;
+        text-align: center;
+        color: black;
+        border-radius: 10px;
+        overflow-y: auto;
+
+    }
+    .Button_ALL{
+        background-color: rgb(63, 181, 181);
+        margin-top: 5px;
+        padding: 15px;
+        color: white;
+        width: 110px;
+        border: 0px;
+        border-radius: 7px;
+    }
+    .Button_Completed{
+        background-color:#7aba66;
+        margin-top: 5px;
+        padding: 15px;
+        color: white;
+        width: 110px;
+        border: 0px;
+        border-radius: 7px;
+    }
+    .Button_Anuulé{
+        background-color: #cf5959;
+         margin-top: 5px;
+        padding: 15px;
+        color: white;
+        width: 110px;
+        border: 0px;
+        border-radius: 7px;
+    }
+    .INFO{
+        color: white;
+    }
+    .Meeting{
+        color: white;
+    }
+    input{
+        border: 0;
+        background-color:#082952cb;
+        color: white;
+        width: 230px;
+    }
+
+    
+
+    </style>
+</head>
+<body>
+    <div class="UI">
+        <h1 class="Meeting"><u>Bonjour dans  SOYT</u></h1>
+    <h1 class="app_name"><abbr title = "Start Organize Your Tasks " >SOYT</abbr>  </h1>
+    <div class="Welcome">
+    
+    </div>
+    </div>
+    
+    <div class="Tasks">
+        <div class="Today" id="Today">
+              <span class="TD"> Ce jour </span> 
+            <button class="add" id="add_today" onclick="addTask_Today()"> ➕ </button>
+            <button class="complete" id="complete_today" onclick="Task_completed_Today()"> ✅ </button>
+            <button class="cancel" id="cancel_today" onclick="cancel_Task_Today()">❌</button>
+            <div id="afficheTask_Today">
+            <input id="today_tache" placeholder="---vide----" value=""></input>
+            </div>
+        
+            
+        </div>
+        <div class="Tomorrow">
+            <span class="TM"> Demain</span>
+            <button class="add" id="add_today" onclick="addTask_Tomrrow()"> ➕ </button>
+            <button class="complete" id="complete_today" onclick="Task_completed_Tomorrow()"> ✅ </button>
+            <button class="cancel" id="cancel_today" onclick="cancel_Task_Tomorrow()">❌</button>
+            <div id="afficheTask_Tomorrow">
+            <input id="tomorrow_tache" placeholder="---vide----"></input>
+            </div>
+        </div>
+        <div class="NextSD">
+            <span class="NSD">Aprés 7 Jours</span>
+            <button class="add" id="add_today" onclick="addTask_later7_days()"> ➕ </button>
+            <button class="complete" id="complete_today" onclick="Task_completed_7D()"> ✅ </button>
+            <button class="cancel" id="cancel_today" onclick="cancel_Task_7D()">❌</button>
+            <div id="afficheTask_7D">
+            <input id="Ap7j_tache" placeholder="---vide----"></input>
+            </div>
+            
+        </div>
+        <div class="Somtime">
+            <span class="ST">ParFois</span>
+            <button class="add" id="add_today" onclick="addTask_Parfois()"> ➕ </button>
+            <button class="complete" id="complete_today" onclick="Task_completed_SomeTime()"> ✅ </button>
+            <button class="cancel" id="cancel_today" onclick="cancel_Task_Parfois()">❌</button>
+            <div id="someTime">
+            <input id="somtime_tache" placeholder="---vide----"></input>
+            </div>
+        </div>
+        </div>
+        
+        <div class="rest_Tasks">
+            <div class="Completed">
+            <span class="CD">Completé </span>
+            <!-- <button class="add" id="add_today"> ➕ </button> -->
+            <!-- <button class="complete" id="complete_today"> ✅ </button> -->
+            <button class="cancel" id="cancel_today" onclick="remove_Frome_Mypage()">❌</button>
+            <div id="complete">
+            <input id="complete_tache" placeholder="---vide----" value=""></input>
+            </div>
+        </div>
+        <div class="Canceled">
+            <span class="CL">Anuulé</span>
+            <!-- <button class="add" id="add_today"> ➕ </button> -->
+            <!-- <button class="complete" id="complete_today"> ✅ </button> -->
+             <button class="restore" onclick="Restauration_Form_Canceled()">🔄️</button>
+            <button class="cancel" id="cancel_today" onclick="remove_From_Cansel_part()">❌</button>
+            <div id="canceled">
+            <input id="canceled_tache" placeholder="---vide----"></input>
+        </div>
+        </div>
+    </div>
+    <div class="INFO">
+        <h2><u>Veuillez Filtrez vos tâches </u></h2>
+    </div>
+    
+    <div class="Filtrage">
+        
+        <div class="ALL" id="ALL">
+            <button class="Button_ALL" onclick="Filtrer_TOUT()">TOUT</button>
+        </div>
+        <div class="Completé" id="Completé">
+            <button class="Button_Completed" onclick="Filtrer_Complet()">Completé</button>
+        </div>
+        <div class="Anuulé" id="Anuulé">
+            <button class="Button_Anuulé" onclick="Filtrer_Canceled()">Anuulé</button>
+        </div>
+    </div>
+    <div class="indication">
+        <h2>Vos données sont stockées dans votre navigateur actuel , dans cette appareil. </h2>
+    </div>
+    <script src="controle.js"></script>
+    
+</body>
+</html>
